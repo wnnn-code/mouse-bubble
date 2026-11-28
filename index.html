@@ -2,13 +2,15 @@
 <html>
     <head>
         <title>mouse bubble</title>
+        <meta name="viewpro">
         <style>
             #canvas {
                 border: 5px black solid;
+                touch-action: none;
             }
             body {
                 margin: 0;
-                height: 100vh;
+                height: 100dvh;
 
                 display: flex;
                 justify-content: center;
@@ -29,7 +31,7 @@
 
             const items = [];
 
-            canvas.addEventListener("mousedown",(e) => {
+            canvas.addEventListener("pointerdown",(e) => {
                 items.push({
                     x: e.offsetX,
                     y: e.offsetY,
@@ -41,7 +43,7 @@
 
             const ctx = canvas.getContext("2d");
             
-            ctx.font = "30px Arial"
+            ctx.font = "50px Arial"
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
 
@@ -65,7 +67,7 @@
             function render() {
 
                 ctx.clearRect(0,0,canvas.width,canvas.height);
-                
+
                 ctx.globalAlpha = 1;
                 ctx.fillStyle = "black";
                 ctx.fillText("點擊任意處",canvas.width/2,canvas.height/2);
