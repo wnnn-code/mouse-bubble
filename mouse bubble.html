@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>mouse bubble</title>
+        <style>
+            #canvas {
+                border: 5px black solid;
+            }
+            body {
+                margin: 0;
+                height: 100vh;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                /* overflow: hidden; */
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="canvas"></canvas>
+        <script>
+            const canvas = document.getElementById("canvas");
+            canvas.width = window.innerWidth*0.95;
+            canvas.height = window.innerHeight*0.95;
+
+            const radiusV = canvas.width/70>10 ? canvas.width/70 : 10;
+            //console.log(radiusV);
+
+            const items = [];
+
+            canvas.addEventListener("mousedown",(e) => {
+                items.push({
+                    x: e.offsetX,
+                    y: e.offsetY,
+                    radius: 0,
+                    rv: radiusV,
+                    alpha: 1
+                })
+            })
+
+            const ctx = canvas.getContext("2d");
+            
+            ctx.font = "30px Arial"
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            function update() {
+
+                for (let i = items.length-1;i>=0;i--) {
+
+                    items[i].radius += items[i].rv;
+                    items[i].rv *= 0.9;
+                    
+                    if (items[i].alpha<0.001) {
+                        items.splice(i,1);
+                    } else {
+                        items[i].alpha *= 0.98;
+                    }
+                }
+
+                //console.log(items);
+            }
+
+            function render() {
+
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = "black";
+                ctx.fillText("點擊任意處",canvas.width/2,canvas.height/2);
+
+                ctx.fillStyle = "red";
+                for (let item of items) {
+                    ctx.beginPath();
+                    ctx.globalAlpha = item.alpha;
+                    ctx.arc(item.x,item.y,item.radius,0,Math.PI*2);
+                    ctx.fill();
+                }
+            }
+            
+            function main() {
+                
+                update();
+                render();
+
+                requestAnimationFrame(main);
+            }
+
+            main();
+            
+        </script>
+    </body>
+</html>
